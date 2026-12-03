@@ -33,7 +33,7 @@ services:
     depends_on: {db: {condition: service_healthy}}
   martin:
     <<: *hardening
-    image: ghcr.io/maplibre/martin:v0.18.1@sha256:7f3f9f4423a598de4545ec3c5cf49964e35cad853e730952d9c47b6d162179a6
+    image: ghcr.io/maplibre/martin:2.0.0@sha256:037c4ff2e0bb47691ebf28aa10f3c2cff63901e5d9e3fc6c3d09e0382c0fed16
     environment:
       DATABASE_URL: postgres://sjrwmd_reader:${READER_PASSWORD:?set READER_PASSWORD in .env}@db:5432/sjrwmd
     ports: ["${BIND_ADDR:-127.0.0.1}:3000:3000"]
